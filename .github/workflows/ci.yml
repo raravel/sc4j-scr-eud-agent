@@ -14,9 +14,16 @@ concurrency:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
     steps:
+      # Keeps the line endings of the repository on the Windows runner.
+      - name: Keep line endings
+        run: git config --global core.autocrlf false
+
       - name: Check out
         uses: actions/checkout@v7
         with:
