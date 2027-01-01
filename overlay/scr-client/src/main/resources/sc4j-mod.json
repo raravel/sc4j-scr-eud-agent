@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "id": "scr-eud-agent",
+  "name": {"en": "StarCraft: Remastered for eud-agent", "ko": "스타크래프트: 리마스터 (eud-agent)"},
+  "entry": "org.fogofwarlabs.sc4j.scr.ScrMod",
+  "description": {
+    "en": "The map tests of eud-agent. Requires StarCraft: Remastered.",
+    "ko": "eud-agent의 맵 테스트용. 스타크래프트: 리마스터 설치 필요."
+  },
+  "authors": ["raravel", "Fog of War Labs"],
+  "notices": [
+    {
+      "en": "SC4J is not affiliated with or endorsed by Blizzard Entertainment. StarCraft is a trademark of Blizzard Entertainment, Inc.",
+      "ko": "SC4J는 Blizzard Entertainment와 제휴하거나 승인받지 않았습니다. StarCraft는 Blizzard Entertainment, Inc.의 상표입니다."
+    },
+    {"en": "The mod contains no Blizzard assets.", "ko": "모드에는 Blizzard 에셋이 없습니다."}
+  ],
+  "website": "https://github.com/raravel/sc4j-scr-eud-agent",
+  "images": {"icon": "meta/icon.png", "banner": "meta/banner.png"},
+  "engineDefaults": {"gameFrameLimit": 300, "menuFrameLimit": 100},
+  "settings": [
+    {
+      "key": "gameFolder",
+      "type": "directory",
+      "required": true,
+      "label": {"en": "StarCraft: Remastered folder", "ko": "스타크래프트: 리마스터 폴더"},
+      "description": {
+        "en": "The folder where StarCraft: Remastered is installed",
+        "ko": "스타크래프트: 리마스터가 설치된 폴더"
+      },
+      "check": {"contains": [".build.info"], "containsAny": ["x86_64/StarCraft.exe", "x86_64/StarCraft.app/Contents/MacOS/StarCraft"]},
+      "message": {
+        "en": "Not a StarCraft: Remastered folder",
+        "ko": "스타크래프트: 리마스터 폴더가 아님"
+      },
+      "detect": {"uninstallEntries": ["StarCraft"], "programFolders": ["StarCraft"]},
+      "shared": "starcraft-remastered"
+    },
+    {
+      "key": "locale",
+      "type": "choice",
+      "options": ["enUS", "deDE", "esES", "esMX", "frFR", "itIT", "jaJP", "koKR", "plPL", "ptBR", "ruRU", "zhCN", "zhTW"],
+      "localeDefault": true,
+      "default": "enUS",
+      "label": {"en": "Text language", "ko": "텍스트 언어"}
+    },
+    {
+      "key": "memoryLayout",
+      "type": "choice",
+      "options": ["x64", "x86"],
+      "optionLabels": {"x64": {"en": "64-bit", "ko": "64비트"}, "x86": {"en": "32-bit", "ko": "32비트"}},
+      "default": "x64",
+      "label": {"en": "StarCraft program", "ko": "스타크래프트 프로그램"}
+    }
+  ],
+  "folders": [
+    {"id": "maps", "path": "maps", "label": {"en": "Open maps folder", "ko": "맵 폴더 열기"}},
+    {"id": "replays", "path": "maps/Replays", "label": {"en": "Open replays folder", "ko": "리플레이 폴더 열기"}},
+    {"id": "saves", "path": "maps/Save", "label": {"en": "Open saved games folder", "ko": "저장 게임 폴더 열기"}}
+  ]
+}
