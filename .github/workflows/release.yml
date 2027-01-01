@@ -1,0 +1,78 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  # A version without a tag is a new release.
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      engine: ${{ steps.version.outputs.engine }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      # The engine version comes from the SC:R build (the submodule scr).
+      - name: Read the versions
+        id: version
+        run: |
+          version=$(sed -n 's/^version=//p' gradle.properties | tr -d '\r')
+          engine=$(sed -n 's/^sc4jVersion=//p' scr/gradle.properties | tr -d '\r')
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::The version '$version' in gradle.properties is not <major>.<minor>.<patch>."
+            exit 1
+          fi
+          existing=$(git ls-remote --tags origin "refs/tags/v$version")
+          if [ -n "$existing" ]; then
+            echo "The version $version is already released."
+            exit 0
+          fi
+          if ! [[ "$engine" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::The submodule scr uses the engine $engine, which is not a release: check out a release tag of SC:R in scr."
+            exit 1
+          fi
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          echo "engine=$engine" >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: version
+    if: needs.version.outputs.tag != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - name: Set up the JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: microsoft
+          java-version: 25
+
+      - name: Test and build the mod jar
+        run: ./gradlew test :jar
+
+      - name: Create the tag and the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.version.outputs.tag }}
+          ENGINE: ${{ needs.version.outputs.engine }}
+        run: |
+          cd build/libs
+          sha256sum scr-eud-agent.jar > scr-eud-agent.jar.sha256
+          gh release create "$TAG" scr-eud-agent.jar scr-eud-agent.jar.sha256 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "$TAG" --notes "Built and tested with SC4J $ENGINE." --generate-notes

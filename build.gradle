@@ -1,0 +1,46 @@
+plugins {
+    id 'org.fogofwarlabs.sc4j.mod'
+    id 'org.fogofwarlabs.sc4j.scr.patch'
+}
+
+// SC:R for eud-agent: the SC:R mod (the submodule scr) with its own manifest (overlay/) and the script functions for map tests (src/mod). The
+// plugin org.fogofwarlabs.sc4j.scr.patch clones the SC:R mod, and jar packs the clone and src/mod as scr-eud-agent.jar.
+
+sc4jMod {
+    id = 'scr-eud-agent'
+}
+
+// The own classes and resources without the clone, for the tests of those classes.
+def ownClasses = tasks.register('ownClasses', Sync) {
+    description = "Copies the mod's own compiled classes and resources, without the clone of the SC:R mod, for the tests."
+    from sourceSets.mod.output.classesDirs
+    from 'src/mod/resources'
+    include 'io/github/raravel/screudagent/**'
+    include 'META-INF/services/**'
+    into layout.buildDirectory.dir('own-classes')
+}
+
+dependencies {
+    // The script functions of a controlled client; the runtime provides the module.
+    modImplementation engineModule('sc4j-engine-script')
+
+    testImplementation files(ownClasses)
+    testImplementation engineModule('sc4j-runtime')
+    testImplementation engineModule('sc4j-engine-script')
+    testImplementation scrModule('scr-game')
+    testImplementation scrModule('scr-client')
+    // The DevTools protocol client that runs scripts in the tests (DevToolsClientScenario).
+    testImplementation testFixtures(engineModule('sc4j-engine-script'))
+    // The games of the integration tier (LiveMapGameScenario, RequiresInstallation) and their maps.
+    testImplementation testFixtures(scrModule('scr-game'))
+    testImplementation testFixtures(scrModule('scr-data'))
+    testRuntimeOnly files('scr/scr-game/src/test/resources')
+}
+
+def scriptNativesFolder = tasks.named('prepareScriptNatives', Sync).map { task -> task.destinationDir.absolutePath }
+
+tasks.withType(Test).configureEach {
+    // The SC:R build takes this folder for integrationTest from sc4j.wasmtime.dir only.
+    systemProperty 'org.fogofwarlabs.sc4j.wasmtime.librarypath', scriptNativesFolder.get()
+    systemProperty 'scr.eud.agent.jar', tasks.named('jar').get().archiveFile.get().asFile.absolutePath
+}

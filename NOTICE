@@ -1,0 +1,21 @@
+SC:R for eud-agent
+Copyright 2027 raravel
+
+This product is licensed under the Apache License, Version 2.0 (LICENSE).
+
+The mod jar contains the SC4J SC:R mod (https://github.com/fogofwarlabs/sc4j-scr), with a changed manifest:
+  SC4J SC:R mod
+  Copyright 2026 Fog of War Labs (https://fogofwarlabs.org)
+  Apache License 2.0 (LICENSE).
+
+StarCraft is a trademark of Blizzard Entertainment, Inc. This project is not affiliated with or endorsed by Blizzard Entertainment.
+The mod reads the game data of a user-owned StarCraft: Remastered installation; its jar carries no such data.
+
+Build and test tools (not in the mod jar)
+-----------------------------------------
+
+Gradle Wrapper (gradle/wrapper/gradle-wrapper.jar)
+  Apache License 2.0 (LICENSE of this repository holds the text).
+
+JUnit 5 (tests only)
+  Eclipse Public License 2.0.
