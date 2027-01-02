@@ -40,7 +40,7 @@ With an engine checkout (`-Psc4j.engine.dir=<folder>`), the tests also need `-Ps
 | Folder | Content |
 |---|---|
 | `scr` | the SC:R mod, a git submodule |
-| `overlay` | the manifest of this mod |
+| `overlay` | the manifest and LAN host setup that chooses Random for UMS computer slots still waiting for a race |
 | `src/mod` | the functions and their declarations |
 | `src/test` | the tests |
 

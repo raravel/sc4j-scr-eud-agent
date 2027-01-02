@@ -40,7 +40,7 @@ cd sc4j-scr-eud-agent
 | 폴더 | 내용 |
 |---|---|
 | `scr` | SC:R 모드, git submodule |
-| `overlay` | 이 모드의 manifest |
+| `overlay` | 이 모드의 manifest 및 UMS에서 종족 선택을 기다리는 컴퓨터 슬롯에 무작위를 지정하는 LAN 방장 로직 |
 | `src/mod` | 함수와 선언 |
 | `src/test` | 테스트 |
 

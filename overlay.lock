@@ -1,3 +1,4 @@
 # The SC:R mod files the overlay files are made from: the SHA-256 of each (line endings not counted), or "added" for a file
 # the SC:R mod does not have. The build stops when one of them changes; the acceptOverlay task records them again.
+437eaa5ff2f3ed5766d5b7179e51492ea047c554fa875e482e37bf1ca49aeb8e  scr-client/src/main/java/org/fogofwarlabs/sc4j/scr/client/glue/lobby/HostLaunch.java
 fb12731b1b8af858182313f9b0fbba1d00ab050f412e9234e7539f79a9906c90  scr-client/src/main/resources/sc4j-mod.json

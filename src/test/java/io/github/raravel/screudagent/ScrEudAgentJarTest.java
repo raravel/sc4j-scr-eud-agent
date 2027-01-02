@@ -39,7 +39,7 @@ final class ScrEudAgentJarTest {
 
 
     @Test
-    void the_jar_is_the_sc_r_mod_with_another_manifest_and_the_own_classes() throws IOException {
+    void the_jar_changes_only_the_manifest_notice_and_lan_host_and_adds_own_classes() throws IOException {
         Map<String, byte[]> scr = readEntries(SCR_JAR);
         Map<String, byte[]> own = readEntries(MOD_JAR);
         Set<String> changed = new TreeSet<>();
@@ -54,7 +54,8 @@ final class ScrEudAgentJarTest {
 
         own.keySet().removeAll(scr.keySet());
 
-        Assertions.assertEquals(Set.of("META-INF/NOTICE", "sc4j-mod.json"), changed);
+        Assertions.assertEquals(Set.of("META-INF/NOTICE", "sc4j-mod.json",
+                                       "org/fogofwarlabs/sc4j/scr/client/glue/lobby/HostLaunch.class"), changed);
         Assertions.assertTrue(own.keySet().stream().allMatch(name -> name.startsWith(OWN_PACKAGE) || name.startsWith(SERVICES)),
                               own.keySet()::toString);
     }
